@@ -1,0 +1,6 @@
+{
+  "name": "AutoPulse Voice — Daily Car-Preference Agent",
+  "description": "Scheduled outbound Gemini voice agent that calls eligible numbers daily, conducts multi-turn spoken interviews, enforces safety gates, extracts structured car preferences into SQLite, and evaluates prompt versions across 4 spoken test cases.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
