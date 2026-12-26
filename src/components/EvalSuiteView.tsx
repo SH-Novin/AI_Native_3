@@ -1,4 +1,4 @@
-import { CheckCircle2, ClipboardCopy, Download, Play, ShieldAlert, XCircle } from 'lucide-react';
+import { Archive, CheckCircle2, ClipboardCopy, Download, FileText, Play, ShieldAlert, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import type { CallLogRecord, EvalCaseKind } from '../lib/types';
 
@@ -154,6 +154,22 @@ export function EvalSuiteView({
             <Download className="w-3.5 h-3.5" />
             Download .md
           </button>
+          <a
+            href="/api/deliverables/report.pdf"
+            download="Assignment3_Report_Seyed_Hasan_Novin_403106895.pdf"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            PDF Report
+          </a>
+          <a
+            href="/api/deliverables/project.zip"
+            download="AI_Native_3_Seyed_Hasan_Novin_403106895.zip"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0"
+          >
+            <Archive className="w-3.5 h-3.5" />
+            Project .zip
+          </a>
           <button
             type="button"
             onClick={handleRunAllEvals}

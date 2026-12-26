@@ -385,6 +385,26 @@ async function startServer() {
     }
   });
 
+  app.get('/api/deliverables/report.pdf', (_req, res) => {
+    const fileName = 'Assignment3_Report_Seyed_Hasan_Novin_403106895.pdf';
+    const filePath = path.resolve(process.cwd(), 'deliverables', fileName);
+    if (!fs.existsSync(filePath)) {
+      res.status(404).json({ error: 'PDF report is not generated yet.' });
+      return;
+    }
+    res.download(filePath, fileName);
+  });
+
+  app.get('/api/deliverables/project.zip', (_req, res) => {
+    const fileName = 'AI_Native_3_Seyed_Hasan_Novin_403106895.zip';
+    const filePath = path.resolve(process.cwd(), 'deliverables', fileName);
+    if (!fs.existsSync(filePath)) {
+      res.status(404).json({ error: 'Project archive is not generated yet.' });
+      return;
+    }
+    res.download(filePath, fileName);
+  });
+
   // Mount Vite in dev, or serve static dist/ in production
   const isProd = process.env.NODE_ENV === 'production';
   const distPath = path.resolve(process.cwd(), 'dist');
